@@ -40,12 +40,8 @@
     font-weight:bold;
     letter-spacing:.3px;
   }
-  #toolbar button.gold{
-    background:var(--gold-deep);
-  }
-  #toolbar button:hover{
-    opacity:.88;
-  }
+  #toolbar button.gold{ background:var(--gold-deep); }
+  #toolbar button:hover{ opacity:.88; }
   #invoice{
     max-width:900px;
     margin:0 auto;
@@ -61,14 +57,8 @@
     padding-bottom:16px;
     margin-bottom:22px;
   }
-  .letterhead img{
-    height:100px;
-    width:auto;
-    margin-right:20px;
-  }
-  .company-block{
-    flex:1;
-  }
+  .letterhead img{ height:100px; width:auto; margin-right:20px; }
+  .company-block{ flex:1; }
   .company-name{
     font-family:'Bebas Neue', Arial, sans-serif;
     font-size:30px;
@@ -77,14 +67,8 @@
     line-height:1.1;
     margin:0 0 4px 0;
   }
-  .company-sub{
-    font-size:12px;
-    color:var(--text);
-    line-height:1.5;
-  }
-  .invoice-tag{
-    text-align:right;
-  }
+  .company-sub{ font-size:12px; color:var(--text); line-height:1.5; }
+  .invoice-tag{ text-align:right; }
   .invoice-tag h1{
     font-family:'Bebas Neue', Arial, sans-serif;
     font-size:36px;
@@ -92,21 +76,10 @@
     margin:0;
     letter-spacing:2px;
   }
-  .invoice-tag .inv-num{
-    font-size:13px;
-    color:var(--navy-dark);
-    font-weight:bold;
-  }
+  .invoice-tag .inv-num{ font-size:13px; color:var(--navy-dark); font-weight:bold; }
   /* META / BILL TO */
-  .meta-row{
-    display:flex;
-    justify-content:space-between;
-    gap:30px;
-    margin-bottom:24px;
-  }
-  .meta-box{
-    flex:1;
-  }
+  .meta-row{ display:flex; justify-content:space-between; gap:30px; margin-bottom:24px; }
+  .meta-box{ flex:1; }
   .meta-box h3{
     font-size:12px;
     text-transform:uppercase;
@@ -116,16 +89,8 @@
     padding:5px 10px;
     margin:0 0 8px 0;
   }
-  .meta-box .field-line{
-    font-size:13px;
-    margin-bottom:4px;
-    display:flex;
-  }
-  .meta-box .field-line label{
-    width:85px;
-    color:#666;
-    flex-shrink:0;
-  }
+  .meta-box .field-line{ font-size:13px; margin-bottom:4px; display:flex; }
+  .meta-box .field-line label{ width:85px; color:#666; flex-shrink:0; }
   .editable{
     border:none;
     border-bottom:1px dotted #bbb;
@@ -137,24 +102,32 @@
     color:var(--text);
     background:transparent;
   }
-  .editable:focus{
-    border-bottom:1px solid var(--navy);
-    background:#fbfbfb;
-  }
+  .editable:focus{ border-bottom:1px solid var(--navy); background:#fbfbfb; }
   #billTo textarea.editable{
     border:1px dotted #bbb;
     resize:vertical;
     min-height:56px;
     width:100%;
   }
-  /* TABLE */
+  /* SECTION LABELS */
+  .section-title{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    color:#fff;
+    background:var(--navy-dark);
+    padding:7px 12px;
+    margin:26px 0 0 0;
+  }
+  .section-title.gold-bar{ background:var(--gold-deep); }
+  /* TABLES */
   table.items{
     width:100%;
     border-collapse:collapse;
-    margin-bottom:6px;
+    margin-bottom:4px;
   }
   table.items thead th{
-    background:var(--navy-dark);
+    background:var(--navy);
     color:#fff;
     font-size:12px;
     text-transform:uppercase;
@@ -163,18 +136,14 @@
     text-align:left;
     border:1px solid var(--navy-dark);
   }
-  table.items thead th.num{
-    text-align:right;
-  }
+  table.items thead th.num{ text-align:right; }
   table.items tbody td{
     border:1px solid var(--chrome);
     padding:7px 8px;
     font-size:13px;
     vertical-align:top;
   }
-  table.items tbody tr:nth-child(even){
-    background:#f7f9fc;
-  }
+  table.items tbody tr:nth-child(even){ background:#f7f9fc; }
   td.desc textarea{
     width:100%;
     border:none;
@@ -194,17 +163,14 @@
     outline:none;
     background:transparent;
   }
-  td.linetotal{
+  td.calc{
     text-align:right;
     font-weight:bold;
     color:var(--navy-dark);
     white-space:nowrap;
+    background:#f2f6fb;
   }
-  td.removecell{
-    text-align:center;
-    width:28px;
-    padding:4px;
-  }
+  td.removecell{ text-align:center; width:28px; padding:4px; }
   td.removecell button{
     border:none;
     background:none;
@@ -213,39 +179,34 @@
     cursor:pointer;
     line-height:1;
   }
-  #addRowBtn{
+  .addRowBtn{
     background:var(--steel);
     color:var(--navy-dark);
     border:1px dashed var(--navy);
-    padding:8px 14px;
-    font-size:13px;
+    padding:7px 14px;
+    font-size:12.5px;
     font-weight:bold;
     border-radius:4px;
     cursor:pointer;
-    margin-bottom:20px;
+    margin-bottom:18px;
   }
-  /* TOTALS */
-  .totals{
+  /* PROJECT TOTAL / SUMMARY STRIP */
+  .summary-strip{
     display:flex;
     justify-content:flex-end;
-    margin-top:6px;
+    gap:0;
+    margin:4px 0 4px 0;
   }
-  .totals table{
-    border-collapse:collapse;
-    min-width:280px;
-  }
-  .totals td{
-    padding:6px 10px;
-    font-size:13px;
-  }
-  .totals td.label{
-    text-align:right;
-    color:#555;
-  }
-  .totals td.val{
-    text-align:right;
-    width:120px;
-  }
+  .summary-strip table{ border-collapse:collapse; min-width:300px; }
+  .summary-strip td{ padding:6px 10px; font-size:13px; }
+  .summary-strip td.label{ text-align:right; color:#555; }
+  .summary-strip td.val{ text-align:right; width:130px; font-weight:bold; color:var(--navy-dark); }
+  /* TOTALS (final) */
+  .totals{ display:flex; justify-content:flex-end; margin-top:14px; }
+  .totals table{ border-collapse:collapse; min-width:300px; }
+  .totals td{ padding:6px 10px; font-size:13px; }
+  .totals td.label{ text-align:right; color:#555; }
+  .totals td.val{ text-align:right; width:130px; }
   .totals tr.grand td{
     background:var(--navy-dark);
     color:#fff;
@@ -253,25 +214,11 @@
     font-weight:bold;
     padding:10px;
   }
-  .totals tr.grand td.val{
-    color:var(--gold-mane);
-  }
-  .totals input.editable{
-    text-align:right;
-    width:100%;
-  }
-  /* NOTES / TERMS */
-  .notes{
-    margin-top:26px;
-    border-top:1px solid var(--chrome);
-    padding-top:14px;
-  }
-  .notes h3{
-    font-size:12px;
-    text-transform:uppercase;
-    color:var(--navy-dark);
-    margin:0 0 6px 0;
-  }
+  .totals tr.grand td.val{ color:var(--gold-mane); }
+  .totals input.editable{ text-align:right; width:100%; }
+  /* NOTES */
+  .notes{ margin-top:26px; border-top:1px solid var(--chrome); padding-top:14px; }
+  .notes h3{ font-size:12px; text-transform:uppercase; color:var(--navy-dark); margin:0 0 6px 0; }
   .notes textarea{
     width:100%;
     border:1px dotted #ccc;
@@ -282,7 +229,7 @@
     resize:vertical;
     outline:none;
   }
-  /* FOOTER (letterhead footer) */
+  /* FOOTER */
   .footer{
     margin-top:28px;
     border-top:3px solid var(--gold);
@@ -291,27 +238,22 @@
     font-size:11.5px;
     color:#555;
   }
-  .footer strong{
-    color:var(--navy-dark);
-  }
+  .footer strong{ color:var(--navy-dark); }
 
   @media print{
-    body{background:#fff;padding:0;}
-    #toolbar{display:none;}
-    #invoice{box-shadow:none;padding:20px 30px;max-width:100%;}
-    td.removecell{display:none;}
-    #addRowBtn{display:none;}
-    .editable, td.desc textarea, td.num input, .notes textarea{
-      border:none !important;
-    }
+    body{ background:#fff; padding:0; }
+    #toolbar{ display:none; }
+    #invoice{ box-shadow:none; padding:20px 30px; max-width:100%; }
+    td.removecell{ display:none; }
+    .addRowBtn{ display:none; }
+    .editable, td.desc textarea, td.num input, .notes textarea{ border:none !important; }
   }
 </style>
 </head>
 <body>
 
 <div id="toolbar">
-  <button id="addTop" class="gold" onclick="addRow()">+ Add Line Item</button>
-  <button onclick="window.print()">🖨️ Print / Save as PDF</button>
+  <button onclick="window.print()">🖨️ Generate PDF (Print)</button>
   <button onclick="resetForm()">Reset Form</button>
 </div>
 
@@ -374,43 +316,48 @@
     </div>
   </div>
 
-  <!-- ITEMS TABLE -->
-  <table class="items" id="itemsTable">
+  <!-- PROJECT ESTIMATE -->
+  <div class="section-title">Project Estimate</div>
+  <table class="items" id="estimateTable">
     <thead>
       <tr>
-        <th style="width:46%;">Description</th>
-        <th class="num" style="width:12%;">Quantity</th>
-        <th class="num" style="width:18%;">Unit Price</th>
-        <th class="num" style="width:18%;">Total</th>
+        <th style="width:70%;">Description</th>
+        <th class="num" style="width:24%;">Project Total</th>
         <th style="width:6%;"></th>
       </tr>
     </thead>
-    <tbody id="itemsBody">
-      <!-- rows injected by JS -->
-    </tbody>
+    <tbody id="estimateBody"></tbody>
   </table>
 
-  <button id="addRowBtn" onclick="addRow()">+ Add Line Item</button>
+  <div class="summary-strip">
+    <table>
+      <tr>
+        <td class="label">Total Project Estimate</td>
+        <td class="val" id="projectTotalVal">$0.00</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- PARTIAL INVOICE -->
+  <div class="section-title gold-bar">This Invoice (Partial Billing)</div>
+  <table class="items" id="invoiceTable">
+    <thead>
+      <tr>
+        <th style="width:52%;">Description</th>
+        <th class="num" style="width:16%;">Invoice %</th>
+        <th class="num" style="width:26%;">Invoice Amount</th>
+        <th style="width:6%;"></th>
+      </tr>
+    </thead>
+    <tbody id="invoiceBody"></tbody>
+  </table>
+  <button class="addRowBtn" onclick="addInvoiceRow()">+ Add Billing Line</button>
 
   <!-- TOTALS -->
   <div class="totals">
     <table>
-      <tr>
-        <td class="label">Subtotal</td>
-        <td class="val" id="subtotalVal">$0.00</td>
-      </tr>
-      <tr>
-        <td class="label">Tax (%)</td>
-        <td class="val">
-          <input class="editable" id="taxRate" type="number" min="0" step="0.01" value="0" oninput="calcTotals()">
-        </td>
-      </tr>
-      <tr>
-        <td class="label">Tax Amount</td>
-        <td class="val" id="taxAmountVal">$0.00</td>
-      </tr>
       <tr class="grand">
-        <td>GRAND TOTAL</td>
+        <td>GRAND TOTAL DUE</td>
         <td class="val" id="grandTotalVal">$0.00</td>
       </tr>
     </table>
@@ -430,75 +377,94 @@
 </div>
 
 <script>
-let rowCount = 0;
+let estRowCount = 0;
+let invRowCount = 0;
 
 function currency(n){
   n = isNaN(n) ? 0 : n;
   return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
 }
 
-function addRow(desc, qty, price){
-  rowCount++;
-  const tbody = document.getElementById('itemsBody');
+/* ---------- PROJECT ESTIMATE TABLE ---------- */
+function addEstimateRow(desc, total){
+  estRowCount++;
+  const tbody = document.getElementById('estimateBody');
   const tr = document.createElement('tr');
-  tr.dataset.id = rowCount;
   tr.innerHTML = `
-    <td class="desc"><textarea oninput="calcTotals()" placeholder="Describe the work / material...">${desc||''}</textarea></td>
-    <td class="num"><input type="number" step="any" value="${qty!==undefined?qty:1}" oninput="calcTotals()"></td>
-    <td class="num"><input type="number" step="any" value="${price!==undefined?price:0}" oninput="calcTotals()"></td>
-    <td class="linetotal">$0.00</td>
+    <td class="desc"><textarea oninput="calcAll()" placeholder="e.g. Full kitchen remodel - plumbing scope">${desc||''}</textarea></td>
+    <td class="num"><input type="number" step="any" value="${total!==undefined?total:0}" oninput="calcAll()"></td>
     <td class="removecell"><button onclick="removeRow(this)" title="Remove line">✕</button></td>
   `;
   tbody.appendChild(tr);
-  calcTotals();
+  calcAll();
+}
+
+function getProjectTotal(){
+  const rows = document.querySelectorAll('#estimateBody tr');
+  let total = 0;
+  rows.forEach(row => {
+    const val = parseFloat(row.querySelector('input').value) || 0;
+    total += val;
+  });
+  return total;
+}
+
+/* ---------- PARTIAL INVOICE TABLE ---------- */
+function addInvoiceRow(desc, pct){
+  invRowCount++;
+  const tbody = document.getElementById('invoiceBody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="desc"><textarea oninput="calcAll()" placeholder="e.g. Rough-in complete - 1st draw">${desc||''}</textarea></td>
+    <td class="num"><input type="number" step="any" min="0" max="100" value="${pct!==undefined?pct:0}" oninput="calcAll()"></td>
+    <td class="calc">$0.00</td>
+    <td class="removecell"><button onclick="removeRow(this)" title="Remove line">✕</button></td>
+  `;
+  tbody.appendChild(tr);
+  calcAll();
 }
 
 function removeRow(btn){
   const tr = btn.closest('tr');
   tr.parentNode.removeChild(tr);
-  calcTotals();
+  calcAll();
 }
 
-function calcTotals(){
-  const rows = document.querySelectorAll('#itemsBody tr');
-  let subtotal = 0;
-  rows.forEach(row => {
-    const qty = parseFloat(row.querySelectorAll('input')[0].value) || 0;
-    const price = parseFloat(row.querySelectorAll('input')[1].value) || 0;
-    const lineTotal = qty * price;
-    row.querySelector('.linetotal').textContent = currency(lineTotal);
-    subtotal += lineTotal;
-  });
-  const taxRate = parseFloat(document.getElementById('taxRate').value) || 0;
-  const taxAmount = subtotal * (taxRate/100);
-  const grandTotal = subtotal + taxAmount;
+/* ---------- MASTER CALC ---------- */
+function calcAll(){
+  const projectTotal = getProjectTotal();
+  document.getElementById('projectTotalVal').textContent = currency(projectTotal);
 
-  document.getElementById('subtotalVal').textContent = currency(subtotal);
-  document.getElementById('taxAmountVal').textContent = currency(taxAmount);
-  document.getElementById('grandTotalVal').textContent = currency(grandTotal);
+  const invRows = document.querySelectorAll('#invoiceBody tr');
+  let subtotal = 0;
+  invRows.forEach(row => {
+    const pct = parseFloat(row.querySelector('input').value) || 0;
+    const amount = projectTotal * (pct/100);
+    row.querySelector('.calc').textContent = currency(amount);
+    subtotal += amount;
+  });
+
+  document.getElementById('grandTotalVal').textContent = currency(subtotal);
 }
 
 function resetForm(){
   if(!confirm('Clear all invoice data and start over?')) return;
-  document.getElementById('itemsBody').innerHTML = '';
+  document.getElementById('estimateBody').innerHTML = '';
+  document.getElementById('invoiceBody').innerHTML = '';
   document.getElementById('clientName').value = '';
   document.getElementById('clientAddress').value = '';
   document.getElementById('clientPhone').value = '';
   document.getElementById('jobSite').value = '';
-  document.getElementById('taxRate').value = 0;
-  addRow('', 1, 0);
-  addRow('', 1, 0);
-  addRow('', 1, 0);
-  calcTotals();
+  addEstimateRow('', 0);
+  addInvoiceRow('', 0);
+  calcAll();
 }
 
-// init
 window.onload = function(){
   document.getElementById('invDate').valueAsDate = new Date();
-  addRow('', 1, 0);
-  addRow('', 1, 0);
-  addRow('', 1, 0);
-  calcTotals();
+  addEstimateRow('', 0);
+  addInvoiceRow('', 0);
+  calcAll();
 };
 </script>
 
