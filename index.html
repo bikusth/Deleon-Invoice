@@ -338,6 +338,29 @@
     </table>
   </div>
 
+  <!-- PREVIOUSLY INVOICED -->
+  <div class="section-title">Previously Invoiced</div>
+  <table class="items" id="previousTable">
+    <thead>
+      <tr>
+        <th style="width:52%;">Description</th>
+        <th class="num" style="width:16%;">% Invoiced To Date</th>
+        <th class="num" style="width:26%;">Amount Invoiced</th>
+        <th style="width:6%;"></th>
+      </tr>
+    </thead>
+    <tbody id="previousBody"></tbody>
+  </table>
+
+  <div class="summary-strip">
+    <table>
+      <tr>
+        <td class="label">Total Previously Invoiced</td>
+        <td class="val" id="previousTotalVal">$0.00</td>
+      </tr>
+    </table>
+  </div>
+
   <!-- PARTIAL INVOICE -->
   <div class="section-title gold-bar">This Invoice (Partial Billing)</div>
   <table class="items" id="invoiceTable">
@@ -359,6 +382,10 @@
       <tr class="grand">
         <td>GRAND TOTAL DUE</td>
         <td class="val" id="grandTotalVal">$0.00</td>
+      </tr>
+      <tr>
+        <td class="label">Remaining Balance After This Invoice</td>
+        <td class="val" id="remainingVal">$0.00</td>
       </tr>
     </table>
   </div>
@@ -409,6 +436,20 @@ function getProjectTotal(){
   return total;
 }
 
+/* ---------- PREVIOUSLY INVOICED TABLE ---------- */
+function addPreviousRow(desc, pct){
+  const tbody = document.getElementById('previousBody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="desc"><textarea oninput="calcAll()" placeholder="e.g. Invoiced to date">${desc||''}</textarea></td>
+    <td class="num"><input type="number" step="any" min="0" max="100" value="${pct!==undefined?pct:0}" oninput="calcAll()"></td>
+    <td class="calc">$0.00</td>
+    <td class="removecell"><button onclick="removeRow(this)" title="Remove line">✕</button></td>
+  `;
+  tbody.appendChild(tr);
+  calcAll();
+}
+
 /* ---------- PARTIAL INVOICE TABLE ---------- */
 function addInvoiceRow(desc, pct){
   invRowCount++;
@@ -435,6 +476,16 @@ function calcAll(){
   const projectTotal = getProjectTotal();
   document.getElementById('projectTotalVal').textContent = currency(projectTotal);
 
+  const prevRows = document.querySelectorAll('#previousBody tr');
+  let previousTotal = 0;
+  prevRows.forEach(row => {
+    const pct = parseFloat(row.querySelector('input').value) || 0;
+    const amount = projectTotal * (pct/100);
+    row.querySelector('.calc').textContent = currency(amount);
+    previousTotal += amount;
+  });
+  document.getElementById('previousTotalVal').textContent = currency(previousTotal);
+
   const invRows = document.querySelectorAll('#invoiceBody tr');
   let subtotal = 0;
   invRows.forEach(row => {
@@ -445,17 +496,22 @@ function calcAll(){
   });
 
   document.getElementById('grandTotalVal').textContent = currency(subtotal);
+
+  const remaining = projectTotal - previousTotal - subtotal;
+  document.getElementById('remainingVal').textContent = currency(remaining);
 }
 
 function resetForm(){
   if(!confirm('Clear all invoice data and start over?')) return;
   document.getElementById('estimateBody').innerHTML = '';
+  document.getElementById('previousBody').innerHTML = '';
   document.getElementById('invoiceBody').innerHTML = '';
   document.getElementById('clientName').value = '';
   document.getElementById('clientAddress').value = '';
   document.getElementById('clientPhone').value = '';
   document.getElementById('jobSite').value = '';
   addEstimateRow('', 0);
+  addPreviousRow('', 0);
   addInvoiceRow('', 0);
   calcAll();
 }
@@ -463,6 +519,7 @@ function resetForm(){
 window.onload = function(){
   document.getElementById('invDate').valueAsDate = new Date();
   addEstimateRow('', 0);
+  addPreviousRow('', 0);
   addInvoiceRow('', 0);
   calcAll();
 };
